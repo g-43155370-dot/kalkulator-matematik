@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Matematik</title>
+</head>
+<body>
+
+<h1>Kalkulator Matematik</h1>
+
+<select id="shape">
+  <option value="rectangle">Segi Empat Tepat</option>
+  <option value="triangle">Segi Tiga</option>
+  <option value="circle">Bulatan</option>
+  <option value="cube">Kubus</option>
+</select>
+
+<br><br>
+
+<input type="number" id="a" placeholder="Nilai a">
+<input type="number" id="b" placeholder="Nilai b">
+<input type="number" id="c" placeholder="Nilai c">
+
+<br><br>
+
+<button onclick="calculate()">Kira</button>
+
+<p id="result"></p>
+
+<script>
+function calculate() {
+  let shape = document.getElementById("shape").value;
+  let a = parseFloat(document.getElementById("a").value);
+  let b = parseFloat(document.getElementById("b").value);
+  let c = parseFloat(document.getElementById("c").value);
+
+  let result = "";
+
+  if (shape === "rectangle") {
+    result = "Perimeter: " + (2*(a+b)) + " | Luas: " + (a*b);
+  } else if (shape === "triangle") {
+    result = "Perimeter: " + (a+b+c);
+  } else if (shape === "circle") {
+    result = "Luas: " + (Math.PI*a*a).toFixed(2);
+  } else if (shape === "cube") {
+    result = "Isipadu: " + (a*a*a);
+  }
+
+  document.getElementById("result").innerHTML = result;
+}
+</script>
+
+</body>
+</html>
